@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Turn your voice recordings into clear, organized notes with VoiceNote AI." />
+  <title>VoiceNote AI — Smart Voice-to-Notes</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">V</span>
+        <span>VoiceNote <b>AI</b></span>
+      </a>
+
+      <p class="side-label">WORKSPACE</p>
+
+      <button class="nav-item active" id="newNoteBtn" type="button">
+        <span>＋</span> New note
+      </button>
+
+      <button class="nav-item" id="historyBtn" type="button">
+        <span>▤</span> Saved notes
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <b>Make every word count.</b>
+          <p>Record, transcribe, and turn conversations into useful notes.</p>
+        </div>
+        <p class="side-foot">VoiceNote AI · MVP</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL NOTE ASSISTANT</p>
+          <h1 id="pageTitle">Create a new note</h1>
+        </div>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Workspace ready
+        </div>
+      </header>
+
+      <section id="workspaceView">
+
+        <div class="welcome-row">
+          <div>
+            <h2>Capture your thoughts.</h2>
+            <p>Speak naturally or type your text. We'll help organize it.</p>
+          </div>
+          <span class="sparkle">✦</span>
+        </div>
+
+        <section class="panel recorder-panel">
+
+          <div class="panel-heading">
+            <div>
+              <span class="step-tag">01</span>
+              <h3>Record or enter text</h3>
+            </div>
+            <span class="live-label" id="recordingStatus">READY</span>
+          </div>
+
+          <div class="recorder-center">
+
+            <button
+              class="record-button"
+              id="recordBtn"
+              type="button"
+              aria-label="Start voice recording"
+              aria-pressed="false"
+              title="Start voice recording"
+            >
+              <span class="mic" aria-hidden="true">🎙</span>
+            </button>
+
+            <p class="record-title" id="recordTitle">
+              Tap to start recording
+            </p>
+
+            <p class="muted" id="recordHint">
+              Allow microphone access when your browser asks.
+            </p>
+
+          </div>
+
+          <div class="divider">
+            <span>OR TYPE YOUR TEXT</span>
+          </div>
+
+          <label class="sr-only" for="transcriptInput">
+            Transcript text
+          </label>
+
+          <textarea
+            id="transcriptInput"
+            placeholder="Paste or type a transcript here..."
+            rows="7"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="input-footer">
+            <span id="wordCount">0 words</span>
+            <button class="text-button" id="clearBtn" type="button">
+              Clear text
+            </button>
+          </div>
+
+        </section>
+
+        <div class="action-row">
+          <p class="muted small">
+            Tip: Clear audio and complete sentences produce better notes.
+          </p>
+
+          <button
+            class="primary-button"
+            id="summarizeBtn"
+            type="button"
+          >
+            ✦ Generate AI notes <span>→</span>
+          </button>
+        </div>
+
+        <section class="panel result-panel" id="resultPanel" hidden>
+
+          <div class="panel-heading">
+            <div>
+              <span class="step-tag">02</span>
+              <h3>Your organized notes</h3>
+            </div>
+
+            <button class="text-button" id="copyBtn" type="button">
+              Copy notes
+            </button>
+          </div>
+
+          <div
+            id="notesOutput"
+            class="notes-output"
+            aria-live="polite"
+          ></div>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="saveBtn" type="button">
+              Save note
+            </button>
+
+            <button class="text-button" id="downloadBtn" type="button">
+              Download .txt
+            </button>
+          </div>
+
+        </section>
+
+        <div
+          class="message"
+          id="message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </section>
+
+      <section id="historyView" hidden>
+
+        <div class="welcome-row">
+          <div>
+            <h2>Your saved notes.</h2>
+            <p>Notes saved in this browser appear here.</p>
+          </div>
+        </div>
+
+        <div id="notesList" class="saved-list"></div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
